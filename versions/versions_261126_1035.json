@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 30,
+  "revision": 31,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "versions": [
@@ -263,7 +263,8 @@
         "repositoryFileConsistency": "87个Git blob SHA1及大小一致",
         "httpVerified": false,
         "browserVerified": false,
-        "audioVerified": false
+        "audioVerified": false,
+        "historicalSnapshotNote": "本轮将发布前原首页全部对象保留到独立V3入口；Git对象一致。"
       },
       "conversationIds": [
         "student-app-current-thread",
@@ -2086,9 +2087,28 @@
           "openable": false,
           "note": "本版实体文件",
           "displayName": "学生端APP_v20_261130_1433"
+        },
+        {
+          "id": "student-app-v20-merged-flows-261130_1445",
+          "label": "V20 独立完整流程与PDF字体修复版",
+          "kind": "flow-document",
+          "ownerConversationId": "source-unverified-v20-flow-261130_1445",
+          "status": "8图合并完成，480组状态与9项回归通过；PDF双引擎文字可见",
+          "openable": false,
+          "note": "文档修订，不新增产品版本；主PDF嵌入中文字体，另附矢量轮廓兼容版。真实对话ID未知。",
+          "displayName": "V20合并流程修订版_261130_1445"
+        },
+        {
+          "id": "student-app-v20-github-release-261130_1445",
+          "label": "V20 GitHub发布副本及验证记录",
+          "kind": "release-copy",
+          "openable": false,
+          "status": "Pages发布成功",
+          "note": "关联V20产品版本；仅适配发布副本管理入口，原始V20未修改。",
+          "displayName": "GitHub_V20发布_261130_1445"
         }
       ],
-      "remarks": "本地 V20，按本轮确认完善未达标提示，原生弹窗像素待确认。",
+      "remarks": "V20 已部署至原GitHub仓库，原首页进入V20；未达标提示及成绩单权限9项回归通过，原生页面和音频待验收。",
       "updates": [
         {
           "before": "您还没有达到老师设置的70%达标线，请重新作答",
@@ -2104,7 +2124,7 @@
         "audioVerified": false,
         "excelNativeVerified": false,
         "startupVerified": false,
-        "deployed": false,
+        "deployed": true,
         "userAcceptance": "待用户本地确认",
         "passed": [
           "当前提示文案及70、85、87.5动态达标线检查通过。",
@@ -2126,9 +2146,15 @@
         "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
         "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
         "branch": "main",
-        "status": "发布准备完成，等待GitHub Pages部署",
+        "status": "GitHub Pages build和deploy成功；原首页进入V20，页面交互和声音待验收",
         "browserVerified": false,
-        "audioVerified": false
+        "audioVerified": false,
+        "commit": "c006f3755a11070067bece9df0058e3dead04496",
+        "runUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126/actions/runs/46369385493",
+        "deployedAt": "2026-11-30T06:52:43Z",
+        "checkedAt": "2026-11-30T14:53:00+08:00",
+        "httpVerified": false,
+        "catalogSync": "本轮统一规范索引公开投影已上传，发布结果同步中"
       },
       "localFolderName": "学生端APP_v20_261130_1433",
       "localAvailable": true,
@@ -2137,7 +2163,7 @@
   ],
   "catalogMode": "public",
   "catalogScope": "学生端APP 新demo制作项目：跨对话统一收录已核实产品版本及其发布副本",
-  "updatedAt": "2026-11-30T14:34:21+08:00",
+  "updatedAt": "2026-11-30T14:53:00+08:00",
   "conversations": [
     {
       "id": "student-app-current-thread",
