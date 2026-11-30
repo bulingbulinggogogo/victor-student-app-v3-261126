@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 36,
+  "revision": 37,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "versions": [
@@ -2336,9 +2336,9 @@
           "label": "V22 全部任务案例",
           "kind": "management",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V22发布到GitHub Pages",
           "openable": false,
-          "note": "本版文件；未更新GitHub。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP_v22_261130_1511"
         },
         {
@@ -2346,9 +2346,9 @@
           "label": "V22 书籍案例及权限清单",
           "kind": "management",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V22发布到GitHub Pages",
           "openable": false,
-          "note": "本版文件；未更新GitHub。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP_v22_261130_1511"
         },
         {
@@ -2356,9 +2356,9 @@
           "label": "V22 案例清单与书籍逐次成绩 Excel",
           "kind": "mapping-document",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V22发布到GitHub Pages",
           "openable": false,
-          "note": "本版文件；未更新GitHub。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "案例清单_261130_1511.xlsx"
         },
         {
@@ -2366,9 +2366,9 @@
           "label": "V22 任务与试题名称对照 Excel",
           "kind": "mapping-document",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V22发布到GitHub Pages",
           "openable": false,
-          "note": "本版文件；未更新GitHub。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "任务与试题名称对照_261130_1511.xlsx"
         },
         {
@@ -2376,9 +2376,9 @@
           "label": "V22 书籍规则说明",
           "kind": "prd-draft",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V22发布到GitHub Pages",
           "openable": false,
-          "note": "本版文件；未更新GitHub。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP书籍规则补充_v22_261130_1511.md"
         },
         {
@@ -2386,9 +2386,9 @@
           "label": "教师任务配置",
           "kind": "management",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V22发布到GitHub Pages",
           "openable": false,
-          "note": "本版文件；未更新GitHub。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP_v22_261130_1511"
         },
         {
@@ -2400,9 +2400,28 @@
           "openable": false,
           "note": "独立文档修订，基于V22；试题中心6图、书籍3图、结构1图。正答率按记录分路，PDF嵌入中文字体。产品源码未改，未发布GitHub。",
           "displayName": "V22分场景流程与PNG_261130_1542"
+        },
+        {
+          "id": "student-app-v22-layout-fix-261130-1601",
+          "label": "V22 流程排版修正版 261130_1601 含HTML和PNG",
+          "kind": "flow-document",
+          "ownerConversationId": "待核实",
+          "status": "316处标签碰撞检查通过，PNG与PDF已重导，原生编辑器导入未实测",
+          "openable": false,
+          "note": "修复标签重叠和白底遮线；两类业务分组不变，HTML内嵌全部矢量图。替代1542批次作为本轮最新流程文档，旧文件保留。产品源码未改，未发布GitHub。",
+          "displayName": "V22流程排版修正版_261130_1601"
+        },
+        {
+          "id": "student-app-v22-github-release-261130_1559",
+          "label": "V22 GitHub发布副本和验证记录",
+          "kind": "release-copy",
+          "openable": false,
+          "status": "Pages发布成功",
+          "note": "关联产品V22，仅适配发布副本的管理入口；原始V22代码不改。",
+          "displayName": "GitHub_V22发布_261130_1559"
         }
       ],
-      "remarks": "本地V22；恢复书籍去做题文案，过期全部44行只显示我的作答并自动删除未完成存稿。保留V21，未更新GitHub，原生浏览器待确认。",
+      "remarks": "V22 已部署至原仓库；原首页进入V22，V20及其他历史版本保留。140项相关回归、6项脚本语法、远端文件一致性检查通过；真实浏览器及音频待验收。",
       "updates": [
         {
           "before": "书籍未作答按钮被误改为去作答。",
@@ -2435,7 +2454,7 @@
         "audioVerified": false,
         "excelNativeVerified": false,
         "startupVerified": false,
-        "deployed": false,
+        "deployed": true,
         "userAcceptance": "待用户本地确认",
         "passed": [
           "8个相关回归套件共140项通过，含6项本轮文案、完整按钮清点、两个独立检测提交、过期实时清理和缓存加载清理。",
@@ -2462,9 +2481,15 @@
         "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
         "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
         "branch": "main",
-        "status": "V22文件已准备，GitHub Pages发布待完成",
+        "commit": "fb4e9cfa8e7073bf52843d69722d13caa2acd100",
+        "runUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126/actions/runs/46378779759",
+        "deployedAt": "2026-11-30T08:06:48Z",
+        "checkedAt": "2026-11-30T16:07:04+08:00",
+        "status": "GitHub Pages build与deploy成功；原首页进入V22，真实页面交互与音频待验收",
+        "httpVerified": false,
         "browserVerified": false,
-        "audioVerified": false
+        "audioVerified": false,
+        "catalogSource": "本地规范索引的公开投影"
       },
       "localFolderName": "学生端APP_v22_261130_1511",
       "localAvailable": true,
@@ -2473,7 +2498,7 @@
   ],
   "catalogMode": "public",
   "catalogScope": "学生端APP 新demo制作项目：跨对话统一收录已核实产品版本及其发布副本",
-  "updatedAt": "2026-11-30T15:49:52+08:00",
+  "updatedAt": "2026-11-30T16:07:04+08:00",
   "conversations": [
     {
       "id": "student-app-current-thread",
