@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 31,
+  "revision": 36,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "versions": [
@@ -2106,6 +2106,16 @@
           "status": "Pages发布成功",
           "note": "关联V20产品版本；仅适配发布副本管理入口，原始V20未修改。",
           "displayName": "GitHub_V20发布_261130_1445"
+        },
+        {
+          "id": "student-app-v20-standard-drawio-261130_1510",
+          "label": "V20 标准流程重绘与逐条件展开",
+          "kind": "flow-document",
+          "ownerConversationId": "source-unverified-v20-standard-261130_1510",
+          "status": "7图及draw.io源文件已生成，12288组权限与重做判断核对通过",
+          "openable": false,
+          "note": "去匿名圆点、规范起止／处理／判断与箭头；复杂权限在本图内完整展开。原生编辑器连接超时，导入未实测。真实对话ID未知。",
+          "displayName": "V20标准流程图重绘_261130_1510"
         }
       ],
       "remarks": "V20 已部署至原GitHub仓库，原首页进入V20；未达标提示及成绩单权限9项回归通过，原生页面和音频待验收。",
@@ -2159,11 +2169,311 @@
       "localFolderName": "学生端APP_v20_261130_1433",
       "localAvailable": true,
       "previousVersionLabel": "V19"
+    },
+    {
+      "id": "student-app-v21-261130-1452",
+      "version": "V21",
+      "name": "自主购买书籍成绩记录与过期查看修复",
+      "generatedAt": "2026-11-30T15:04:26+08:00",
+      "ready": true,
+      "filesGenerated": true,
+      "firstDelivery": false,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "conversationIds": [
+        "student-app-current-thread"
+      ],
+      "caseCount": 49,
+      "studentVisibleCaseCount": 41,
+      "advancedCaseCount": 15,
+      "captureRecipeCount": 66,
+      "coverageMatrixRows": 523,
+      "bookCount": 4,
+      "bookPaperCaseCount": 168,
+      "savedBookAttempts": 28,
+      "artifacts": [
+        {
+          "id": "student-app-v21-261130-1452-cases",
+          "label": "V21 全部任务案例",
+          "kind": "management",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "学生端APP_v21_261130_1452"
+        },
+        {
+          "id": "student-app-v21-261130-1452-book-cases",
+          "label": "V21 书籍案例及权限清单",
+          "kind": "management",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "学生端APP_v21_261130_1452"
+        },
+        {
+          "id": "student-app-v21-261130-1452-case-excel",
+          "label": "V21 案例清单与书籍逐次成绩 Excel",
+          "kind": "mapping-document",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "案例清单_261130_1452.xlsx"
+        },
+        {
+          "id": "student-app-v21-261130-1452-name-excel",
+          "label": "V21 任务与试题名称对照 Excel",
+          "kind": "mapping-document",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "任务与试题名称对照_261130_1452.xlsx"
+        },
+        {
+          "id": "student-app-v21-261130-1452-book-rules",
+          "label": "V21 书籍规则说明",
+          "kind": "prd-draft",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "学生端APP书籍规则补充_v21_261130_1452.md"
+        },
+        {
+          "id": "student-app-v21-261130-1452-teacher",
+          "label": "教师任务配置",
+          "kind": "management",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "学生端APP_v21_261130_1452"
+        }
+      ],
+      "remarks": "本地V21，保留V20及其线上部署。书籍取消教师达标与截止规则，过期共用目录并允许多次记录查看。本版未更新GitHub；原生页面待确认。",
+      "updates": [
+        {
+          "before": "书籍目录正答率为静态值，成绩单使用固定结果，缺少按书籍及试题隔离的多次成功作答。",
+          "after": "改为真实持久化的书籍作答记录；列表取最新一次，历史可打开对应成绩单，0%也保存。书籍和单元汇总按各套最新正确题数与对应总题数统计。"
+        },
+        {
+          "before": "自主购买书籍未形成清晰独立于教师任务的成绩与权限链路。",
+          "after": "有效书籍开放作答、重新作答、解析和巩固，无教师达标线、截止及补交限制。书籍之间及正式任务之间记录隔离。"
+        },
+        {
+          "before": "已过期书籍进入独立简化页面，目录和已激活书籍不同，无法查看完整多次记录。",
+          "after": "与有效书籍共用目录、成绩单和记录页面，可看历史成绩及答题卡；禁止新作答和具体题目、解析、同类题、巩固。作答期间过期不新增记录。"
+        },
+        {
+          "before": "书籍案例未覆盖完整的多次作答成绩查看。",
+          "after": "2本有效、2本已过期，每本42套题，包含无记录、首次、多次；共168书籍试题案例与28条初始成功记录，附清单和Excel。"
+        }
+      ],
+      "verification": {
+        "status": "265项源码与受控DOM回归通过，Excel读回通过；原生页面待确认",
+        "filesGenerated": true,
+        "offlineTestsPassed": 265,
+        "offlineSuiteCount": 21,
+        "scriptSyntaxPassed": 6,
+        "browserVerified": false,
+        "audioVerified": false,
+        "excelNativeVerified": false,
+        "startupVerified": false,
+        "deployed": false,
+        "userAcceptance": "待用户本地确认",
+        "passed": [
+          "实际源码和受控DOM的21套共265项回归通过，新增9项书籍规则与交互回归。",
+          "实际提交0%可生成第4次记录，刷新仍保存；不同书籍成绩与草稿隔离。",
+          "过期目录与有效目录共用，可查看所有历史成绩；新作答与具体题目入口、解析、巩固被拦截。",
+          "49组523套及248存稿条件保留，V20至V21编号523条对应；名称映射和书籍案例Excel读回通过。"
+        ],
+        "notVerified": [
+          "原生浏览器连接本轮超时，未实测像素排版、截图与真实音频。",
+          "受控DOM运行实际代码，不能代替真实浏览器或手机验收。",
+          "原生Excel界面及Finder双击启动器未实测。"
+        ],
+        "testEvidence": [
+          "V21回归验证结果_261130_1452.json",
+          "V21初次回归记录_261130_1452.json",
+          "书籍目录断言重跑_261130_1452.json",
+          "V21书籍回归验证_261130_1452.json",
+          "案例清单核对_261130_1452.json",
+          "书籍案例清单核对_261130_1452.json",
+          "Excel对照表验证_261130_1452.json"
+        ]
+      },
+      "localFolderName": "学生端APP_v21_261130_1452",
+      "localAvailable": true,
+      "previousVersionLabel": "V20"
+    },
+    {
+      "id": "student-app-v22-261130-1511",
+      "version": "V22",
+      "name": "书籍原始按钮文案与过期存稿清理",
+      "generatedAt": "2026-11-30T15:16:45+08:00",
+      "ready": true,
+      "filesGenerated": true,
+      "firstDelivery": false,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "conversationIds": [
+        "student-app-current-thread"
+      ],
+      "caseCount": 49,
+      "studentVisibleCaseCount": 41,
+      "advancedCaseCount": 15,
+      "captureRecipeCount": 66,
+      "coverageMatrixRows": 523,
+      "bookCount": 4,
+      "bookPaperCaseCount": 176,
+      "savedBookAttempts": 28,
+      "artifacts": [
+        {
+          "id": "student-app-v22-261130-1511-cases",
+          "label": "V22 全部任务案例",
+          "kind": "management",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "学生端APP_v22_261130_1511"
+        },
+        {
+          "id": "student-app-v22-261130-1511-book-cases",
+          "label": "V22 书籍案例及权限清单",
+          "kind": "management",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "学生端APP_v22_261130_1511"
+        },
+        {
+          "id": "student-app-v22-261130-1511-case-excel",
+          "label": "V22 案例清单与书籍逐次成绩 Excel",
+          "kind": "mapping-document",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "案例清单_261130_1511.xlsx"
+        },
+        {
+          "id": "student-app-v22-261130-1511-name-excel",
+          "label": "V22 任务与试题名称对照 Excel",
+          "kind": "mapping-document",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "任务与试题名称对照_261130_1511.xlsx"
+        },
+        {
+          "id": "student-app-v22-261130-1511-book-rules",
+          "label": "V22 书籍规则说明",
+          "kind": "prd-draft",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "学生端APP书籍规则补充_v22_261130_1511.md"
+        },
+        {
+          "id": "student-app-v22-261130-1511-teacher",
+          "label": "教师任务配置",
+          "kind": "management",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "本版文件；未更新GitHub。",
+          "displayName": "学生端APP_v22_261130_1511"
+        },
+        {
+          "id": "student-app-v22-separated-flows-png-261130-1542",
+          "label": "V22 书籍与试题中心分组流程及10张PNG",
+          "kind": "flow-document",
+          "ownerConversationId": "待核实",
+          "status": "10张PNG及PDF已生成并核对，原生编辑器导入未实测",
+          "openable": false,
+          "note": "独立文档修订，基于V22；试题中心6图、书籍3图、结构1图。正答率按记录分路，PDF嵌入中文字体。产品源码未改，未发布GitHub。",
+          "displayName": "V22分场景流程与PNG_261130_1542"
+        }
+      ],
+      "remarks": "本地V22；恢复书籍去做题文案，过期全部44行只显示我的作答并自动删除未完成存稿。保留V21，未更新GitHub，原生浏览器待确认。",
+      "updates": [
+        {
+          "before": "书籍未作答按钮被误改为去作答。",
+          "after": "恢复书籍原版去做题；有效存稿继续作答；教师任务文案保留。"
+        },
+        {
+          "before": "书籍目录只枚举42个directory-child，遗漏期中、期末两个独立检测行，过期仍残留去做题。",
+          "after": "将两个独立检测行纳入记录和权限，全部44套在过期时只显示我的作答；无记录进入空成绩单及空历史。"
+        },
+        {
+          "before": "过期只禁止新增或恢复作答，没有自动清理已有未完成存稿。",
+          "after": "加载、状态更新、读取和定时检查均清理过期书普通和子练习存稿，保留成功记录、其他书与教师任务存稿。"
+        },
+        {
+          "before": "作答中途过期时，打开书籍会重复通知当前会话，存在重入风险。",
+          "after": "选书过程避免状态通知重入，安全停止作答并返回同一书籍目录，不产生新成绩。"
+        },
+        {
+          "before": "书籍清单遗漏2个独立检测行。",
+          "after": "更新为4本书共176个试题条件、28条初始记录及本轮6项验收清单，任务49组523套和248存稿条件保留。"
+        }
+      ],
+      "verification": {
+        "status": "140项源码与受控DOM回归通过，Excel读回通过；原生页面待确认",
+        "filesGenerated": true,
+        "offlineTestsPassed": 140,
+        "offlineSuiteCount": 8,
+        "scriptSyntaxPassed": 6,
+        "browserVerified": false,
+        "audioVerified": false,
+        "excelNativeVerified": false,
+        "startupVerified": false,
+        "deployed": false,
+        "userAcceptance": "待用户本地确认",
+        "passed": [
+          "8个相关回归套件共140项通过，含6项本轮文案、完整按钮清点、两个独立检测提交、过期实时清理和缓存加载清理。",
+          "两本过期书籍共88个操作均为我的作答，独立检测可打开空成绩单和空记录页。",
+          "作答中途过期后删除本书未完成存稿；刷新仍删除；其他有效书、教师任务存稿和成功成绩保持。",
+          "案例Excel、书籍176条与28条记录、名称对照读回通过；V21三份运行源码哈希保持不变。"
+        ],
+        "notVerified": [
+          "原生浏览器连接本轮超时，未实测像素排版、截图与真实音频。",
+          "受控DOM运行实际代码，不能代替真实浏览器或手机验收。",
+          "原生Excel界面及Finder双击启动器未实测。"
+        ],
+        "testEvidence": [
+          "V22回归验证结果_261130_1511.json",
+          "V22书籍按钮与过期验证_261130_1511.json",
+          "案例清单核对_261130_1511.json",
+          "书籍案例清单核对_261130_1511.json",
+          "Excel对照表验证_261130_1511.json"
+        ]
+      },
+      "online": {
+        "url": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v22_261130_1511/index.html",
+        "workbenchUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v22_261130_1511/workbench_261126_1035.html",
+        "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
+        "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
+        "branch": "main",
+        "status": "V22文件已准备，GitHub Pages发布待完成",
+        "browserVerified": false,
+        "audioVerified": false
+      },
+      "localFolderName": "学生端APP_v22_261130_1511",
+      "localAvailable": true,
+      "previousVersionLabel": "V21"
     }
   ],
   "catalogMode": "public",
   "catalogScope": "学生端APP 新demo制作项目：跨对话统一收录已核实产品版本及其发布副本",
-  "updatedAt": "2026-11-30T14:53:00+08:00",
+  "updatedAt": "2026-11-30T15:49:52+08:00",
   "conversations": [
     {
       "id": "student-app-current-thread",
