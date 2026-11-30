@@ -2,50 +2,48 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="学生端 APP Demo 在线版本与任务状态工作台入口">
-  <title>学生端 APP Demo · 在线版本中心</title>
-  <link rel="stylesheet" href="online_center_261126_1516.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>学生端APP 统一版本中心</title>
+  <link rel="stylesheet" href="version_center_261126_1035.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <span class="brand-mark" aria-hidden="true">V</span>
-      <div><p class="eyebrow">DEMO VERSIONS</p><h1>学生端 APP 在线版本中心</h1></div>
-      <span class="tool-label">演示管理工具</span>
-    </div>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">V</div>
+    <div><p class="eyebrow">VICTOR STUDENT APP</p><h1>学生端APP 统一版本中心</h1></div>
+    <span id="connection" class="connection">本地文件模式</span>
   </header>
   <main>
-    <section class="intro" aria-labelledby="intro-title">
-      <div><h2 id="intro-title">选择版本，开始体验</h2><p>学生作答页面与任务控制工作台分别打开，方便演示和截图。</p></div>
-      <span class="version-count" id="version-count">读取版本中</span>
+    <section class="intro">
+      <div><p class="eyebrow">全部已登记版本 · 按对话归档</p><h2>本地与线上，在同一处查看</h2><p>收录本项目已核实的各对话版本，区分本地、已上线与待确认。历史版本、发布副本和备注一并保留；版本登记不代表已经上线或验收。</p></div>
+      <div class="intro-actions"><a id="latest-demo" class="button primary" href="#">打开最新本地 Demo</a><a id="latest-workbench" class="button secondary" href="#">打开控制工作台</a><a id="latest-online" class="button secondary" hidden>打开最新已上线版</a></div>
     </section>
-    <p class="notice">V4 的任务列表直接提供 38 种具名状态案例，也可从学生页的状态案例目录搜索和定位。配置和作答记录保存在当前浏览器，同一浏览器的学生页与工作台可以联动，不会跨访问者共享。</p>
-    <div class="content-grid">
-      <aside class="version-panel" aria-label="版本列表">
-        <label class="search-label" for="version-search">查找版本</label>
-        <input id="version-search" type="search" placeholder="搜索版本号或更新内容" autocomplete="off">
-        <div id="version-list" class="version-list" aria-live="polite"></div>
-        <p class="empty" id="empty-state" hidden>没有匹配的版本，请更换关键词。</p>
+    <p id="catalog-note" class="catalog-note" role="status"></p>
+    <section class="workspace">
+      <aside class="versions">
+        <div class="section-title"><h2>版本列表</h2><span id="version-count" class="count">0</span></div>
+        <label class="search-label" for="search">搜索全部版本与备注</label>
+        <input id="search" type="search" placeholder="版本、对话、修改内容或备注" autocomplete="off">
+        <div class="filter-grid">
+          <label for="environment-filter">本地与线上<select id="environment-filter"><option value="all">全部环境</option><option value="local-only">仅本地，未上线</option><option value="online">已上线，有本地</option></select></label>
+          <label for="conversation-filter">所属对话<select id="conversation-filter"><option value="all">全部对话</option></select></label>
+          <label for="category-filter">版本类型<select id="category-filter"><option value="all">全部类型</option></select></label>
+        </div>
+        <p id="filter-count" class="filter-count"></p>
+        <div id="version-list" class="version-list" aria-label="版本列表"></div>
+        <p class="aside-note">各对话内新版置顶。跨对话的同一版本共用一份记录，版本总数不重复计算。</p>
       </aside>
-      <section class="detail-panel" id="version-detail" aria-labelledby="detail-title" aria-live="polite">
-        <p class="loading">正在读取版本详情…</p>
-      </section>
-    </div>
-    <section class="usage-note" aria-labelledby="usage-title">
-      <h2 id="usage-title">使用说明</h2>
-      <p>V4 可直接打开学生 Demo，在任务和套题列表查看不同状态；状态案例目录支持定位与恢复单个案例。要调整任务配置或使用演示辅助操作，再打开任务工作台。V3 的原入口和演示记录继续保留。</p>
-      <p>复制按钮根据当前浏览器地址生成链接。通过 HTTPS 打开本页时，可复制在线体验地址。浏览器可能要求首次点击后才能播放音频，请按页面上的播放提示操作。</p>
+      <article id="version-detail" class="detail" aria-label="版本详情"></article>
+    </section>
+    <section class="manual-open">
+      <h2>下次如何打开</h2>
+      <p>本地入口：在项目文件夹双击 <strong>启动学生端APP版本中心_261126_1035.command</strong>。入口会启动或复用本项目服务，再打开本页。</p>
+      <p>也可直接双击本地版本中心 <strong>index.html</strong>，以静态模式打开 Demo 和工作台。需要在 Finder 定位时，复制路径后按 <kbd>⌘</kbd><kbd>⇧</kbd><kbd>G</kbd> 粘贴。线上页面只打开已部署版本；仅本地版本请通过上述本地入口打开。</p>
+      <p id="refresh-note" class="muted">静态模式下，版本索引更新后刷新本页。</p>
     </section>
   </main>
-  <footer>版本中心和工作台属于演示管理工具，不进入学生正式产品流程。</footer>
-  <div id="copy-message" class="copy-message" role="status" hidden></div>
-  <section id="copy-fallback" class="copy-fallback" aria-label="手动复制地址" hidden>
-    <label for="copy-value">自动复制不可用，请选中以下完整地址手动复制</label>
-    <input id="copy-value" type="text" readonly>
-    <button id="close-copy" type="button">关闭</button>
-  </section>
-  <script src="versions_261126_1516.js"></script>
-  <script src="online_center_261126_1516.js"></script>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <textarea id="copy-buffer" aria-label="待复制的本地路径" class="copy-buffer" tabindex="-1"></textarea>
+  <script src="versions_261126_1035.js"></script>
+  <script src="version_center_261126_1035.js"></script>
 </body>
 </html>
