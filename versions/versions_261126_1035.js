@@ -1,6 +1,6 @@
 window.STUDENT_APP_VERSIONS = {
   "schemaVersion": 2,
-  "revision": 40,
+  "revision": 41,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "versions": [
@@ -2526,7 +2526,7 @@ window.STUDENT_APP_VERSIONS = {
       "bookCount": 4,
       "bookPaperCaseCount": 176,
       "savedBookAttempts": 28,
-      "remarks": "仅本地V23，保留V22。任务公开后全部套题可见，未解锁禁止作答，时间须包含在任务内；未更新GitHub。",
+      "remarks": "V23 已部署至原仓库；原首页进入V23，V22及其他历史版本保留。281项相关回归、6项脚本语法、远端文件一致性检查通过；真实浏览器及音频待验收。",
       "updates": [
         {
           "before": "套题独立读取visibleAt/startAt，公开任务内仍可能隐藏单套题。",
@@ -2559,7 +2559,7 @@ window.STUDENT_APP_VERSIONS = {
         "audioVerified": false,
         "excelNativeVerified": false,
         "startupVerified": false,
-        "deployed": false,
+        "deployed": true,
         "userAcceptance": "待用户本地确认",
         "passed": [
           "新增10项任务公开、未解锁存稿、四阶段、精确截止、无效配置原子拒绝、缓存兼容检查通过。",
@@ -2587,9 +2587,9 @@ window.STUDENT_APP_VERSIONS = {
           "label": "V23 全部案例清单",
           "kind": "management",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V23发布到GitHub Pages",
           "openable": false,
-          "note": "未更新GitHub，原生页面待确认。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP_v23_261130_1655"
         },
         {
@@ -2597,9 +2597,9 @@ window.STUDENT_APP_VERSIONS = {
           "label": "V23 书籍案例",
           "kind": "management",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V23发布到GitHub Pages",
           "openable": false,
-          "note": "未更新GitHub，原生页面待确认。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP_v23_261130_1655"
         },
         {
@@ -2607,9 +2607,9 @@ window.STUDENT_APP_VERSIONS = {
           "label": "V23 案例、时间范围与验收Excel",
           "kind": "mapping-document",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V23发布到GitHub Pages",
           "openable": false,
-          "note": "未更新GitHub，原生页面待确认。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "案例清单_261130_1655.xlsx"
         },
         {
@@ -2617,9 +2617,9 @@ window.STUDENT_APP_VERSIONS = {
           "label": "V23 任务与试题名称对照",
           "kind": "mapping-document",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V23发布到GitHub Pages",
           "openable": false,
-          "note": "未更新GitHub，原生页面待确认。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "任务与试题名称对照_261130_1655.xlsx"
         },
         {
@@ -2627,9 +2627,9 @@ window.STUDENT_APP_VERSIONS = {
           "label": "V23 任务公开与套题时间规则",
           "kind": "prd-draft",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V23发布到GitHub Pages",
           "openable": false,
-          "note": "未更新GitHub，原生页面待确认。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "任务公开与套题时间规则_v23_261130_1655.md"
         },
         {
@@ -2637,9 +2637,9 @@ window.STUDENT_APP_VERSIONS = {
           "label": "V23 书籍规则",
           "kind": "prd-draft",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V23发布到GitHub Pages",
           "openable": false,
-          "note": "未更新GitHub，原生页面待确认。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP书籍规则补充_v23_261130_1655.md"
         },
         {
@@ -2647,10 +2647,29 @@ window.STUDENT_APP_VERSIONS = {
           "label": "V23 教师任务配置",
           "kind": "management",
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
+          "status": "已随V23发布到GitHub Pages",
           "openable": false,
-          "note": "未更新GitHub，原生页面待确认。",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP_v23_261130_1655"
+        },
+        {
+          "id": "student-app-v23-phase-flows-261130-1709",
+          "label": "V23 最新Demo分阶段流程 26张 261130_1709",
+          "kind": "flow-document",
+          "ownerConversationId": "待核实",
+          "status": "26图与中文PDF已核对；实际代码分支及31项相关回归通过",
+          "openable": false,
+          "note": "按V23当前源码重画；任务统一公开、存稿不绕过未解锁、截止边界为大于等于，补充四阶段和动态重新锁定。试题中心18、书籍7、结构1。HTML内嵌全部图，附PNG/PDF/draw.io。产品源码未改，未发布GitHub；原生导入待实测。",
+          "displayName": "V23分阶段精简流程_261130_1709"
+        },
+        {
+          "id": "student-app-v23-github-release-261130_1709",
+          "label": "V23 GitHub发布副本和验证记录",
+          "kind": "release-copy",
+          "openable": false,
+          "status": "Pages发布成功",
+          "note": "关联产品V23，仅适配发布副本的管理入口；原始V23代码不改。",
+          "displayName": "GitHub_V23发布_261130_1709"
         }
       ],
       "online": {
@@ -2659,9 +2678,15 @@ window.STUDENT_APP_VERSIONS = {
         "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
         "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
         "branch": "main",
-        "status": "V23文件已准备，GitHub Pages发布待完成",
+        "commit": "2eab1714954ebc5535607ee15ec208f101e4ce2a",
+        "runUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126/actions/runs/46388629722",
+        "deployedAt": "2026-11-30T09:15:17Z",
+        "checkedAt": "2026-11-30T17:15:20+08:00",
+        "status": "GitHub Pages build与deploy成功；原首页进入V23，真实页面交互与音频待验收",
+        "httpVerified": false,
         "browserVerified": false,
-        "audioVerified": false
+        "audioVerified": false,
+        "catalogSource": "本地规范索引的公开投影"
       },
       "localFolderName": "学生端APP_v23_261130_1655",
       "localAvailable": true,
@@ -2670,7 +2695,7 @@ window.STUDENT_APP_VERSIONS = {
   ],
   "catalogMode": "public",
   "catalogScope": "学生端APP 新demo制作项目：跨对话统一收录已核实产品版本及其发布副本",
-  "updatedAt": "2026-11-30T17:03:38+08:00",
+  "updatedAt": "2026-11-30T17:15:20+08:00",
   "conversations": [
     {
       "id": "student-app-current-thread",
