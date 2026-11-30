@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 37,
+  "revision": 40,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "versions": [
@@ -2419,6 +2419,16 @@
           "status": "Pages发布成功",
           "note": "关联产品V22，仅适配发布副本的管理入口；原始V22代码不改。",
           "displayName": "GitHub_V22发布_261130_1559"
+        },
+        {
+          "id": "student-app-v22-phase-flows-261130-1621",
+          "label": "V22 分阶段精简流程 23张图 261130_1621",
+          "kind": "flow-document",
+          "ownerConversationId": "待核实",
+          "status": "23张图及中文PDF已核对；实际按钮显示与点击入口各6144组条件通过",
+          "openable": false,
+          "note": "合并去作答与继续作答的点击处理；按显示、点击、交卷和保存拆图，单图最多24节点及1次解锁判断。书籍与试题中心分组，图内无跨图编号引用。HTML内嵌23图，附PNG与draw.io；原生编辑器导入未实测。产品源码未改，未发布GitHub。",
+          "displayName": "V22分阶段精简流程_261130_1621"
         }
       ],
       "remarks": "V22 已部署至原仓库；原首页进入V22，V20及其他历史版本保留。140项相关回归、6项脚本语法、远端文件一致性检查通过；真实浏览器及音频待验收。",
@@ -2494,11 +2504,173 @@
       "localFolderName": "学生端APP_v22_261130_1511",
       "localAvailable": true,
       "previousVersionLabel": "V21"
+    },
+    {
+      "id": "student-app-v23-261130-1655",
+      "version": "V23",
+      "name": "任务公开统一可见性与套题时间范围修正",
+      "generatedAt": "2026-11-30T17:03:38+08:00",
+      "ready": true,
+      "filesGenerated": true,
+      "firstDelivery": false,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "conversationIds": [
+        "student-app-current-thread"
+      ],
+      "caseCount": 49,
+      "studentVisibleCaseCount": 41,
+      "advancedCaseCount": 15,
+      "captureRecipeCount": 66,
+      "coverageMatrixRows": 523,
+      "bookCount": 4,
+      "bookPaperCaseCount": 176,
+      "savedBookAttempts": 28,
+      "remarks": "仅本地V23，保留V22。任务公开后全部套题可见，未解锁禁止作答，时间须包含在任务内；未更新GitHub。",
+      "updates": [
+        {
+          "before": "套题独立读取visibleAt/startAt，公开任务内仍可能隐藏单套题。",
+          "after": "删除试题独立可见与起止时间字段，可见性只随任务；公开后所有套题行均显示。"
+        },
+        {
+          "before": "存稿能绕过每日未解锁限制。",
+          "after": "未解锁即使有存稿也不能进入或提交；解锁后恢复，重锁时保留存稿并返回列表。"
+        },
+        {
+          "before": "未校验解锁计划是否超过任务时间范围。",
+          "after": "统一任务开始不晚于套题解锁、解锁早于任务截止；工作台拒绝无效配置且不改变原配置。"
+        },
+        {
+          "before": "超过截止才执行截止规则，恰好到点仍按截止前处理。",
+          "after": "达到截止即执行手动、恢复存稿和自动交卷的原截止补交校验。"
+        },
+        {
+          "before": "清单没有逐套可作答窗口。",
+          "after": "重新导出49组523套与书籍清单，新增523套时间窗口与10项本轮验收。"
+        }
+      ],
+      "verification": {
+        "status": "281项源码与受控DOM回归及Excel读回通过，原生页面待确认",
+        "filesGenerated": true,
+        "offlineTestsPassed": 281,
+        "offlineSuiteCount": 23,
+        "scriptSyntaxPassed": 6,
+        "browserVerified": false,
+        "audioVerified": false,
+        "excelNativeVerified": false,
+        "startupVerified": false,
+        "deployed": false,
+        "userAcceptance": "待用户本地确认",
+        "passed": [
+          "新增10项任务公开、未解锁存稿、四阶段、精确截止、无效配置原子拒绝、缓存兼容检查通过。",
+          "23个相关回归套件共281项通过，包含考试、练习、原书籍历史与过期存稿规则。",
+          "49组523套、248存稿条件及V22编号映射保留，523套时间窗口和10项验收Excel读回通过。",
+          "V22原版三份运行源码哈希保持不变。"
+        ],
+        "notVerified": [
+          "原生浏览器页面排版、真实音频、手机和原生Excel界面未实测。"
+        ],
+        "testEvidence": [
+          "V23回归验证结果_261130_1655.json",
+          "V23任务时间验证_261130_1655.json",
+          "V23教师时间断言重跑_261130_1655.json",
+          "V23初次回归记录_261130_1655.json",
+          "V23时间案例核对_261130_1655.json",
+          "案例清单核对_261130_1655.json",
+          "书籍案例清单核对_261130_1655.json",
+          "Excel对照表验证_261130_1655.json"
+        ]
+      },
+      "artifacts": [
+        {
+          "id": "student-app-v23-261130-1655-cases",
+          "label": "V23 全部案例清单",
+          "kind": "management",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "学生端APP_v23_261130_1655"
+        },
+        {
+          "id": "student-app-v23-261130-1655-book-cases",
+          "label": "V23 书籍案例",
+          "kind": "management",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "学生端APP_v23_261130_1655"
+        },
+        {
+          "id": "student-app-v23-261130-1655-case-excel",
+          "label": "V23 案例、时间范围与验收Excel",
+          "kind": "mapping-document",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "案例清单_261130_1655.xlsx"
+        },
+        {
+          "id": "student-app-v23-261130-1655-names",
+          "label": "V23 任务与试题名称对照",
+          "kind": "mapping-document",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "任务与试题名称对照_261130_1655.xlsx"
+        },
+        {
+          "id": "student-app-v23-261130-1655-time-rules",
+          "label": "V23 任务公开与套题时间规则",
+          "kind": "prd-draft",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "任务公开与套题时间规则_v23_261130_1655.md"
+        },
+        {
+          "id": "student-app-v23-261130-1655-book-rules",
+          "label": "V23 书籍规则",
+          "kind": "prd-draft",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "学生端APP书籍规则补充_v23_261130_1655.md"
+        },
+        {
+          "id": "student-app-v23-261130-1655-teacher",
+          "label": "V23 教师任务配置",
+          "kind": "management",
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "openable": false,
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "学生端APP_v23_261130_1655"
+        }
+      ],
+      "online": {
+        "url": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v23_261130_1655/index.html",
+        "workbenchUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v23_261130_1655/workbench_261126_1035.html",
+        "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
+        "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
+        "branch": "main",
+        "status": "V23文件已准备，GitHub Pages发布待完成",
+        "browserVerified": false,
+        "audioVerified": false
+      },
+      "localFolderName": "学生端APP_v23_261130_1655",
+      "localAvailable": true,
+      "previousVersionLabel": "V22"
     }
   ],
   "catalogMode": "public",
   "catalogScope": "学生端APP 新demo制作项目：跨对话统一收录已核实产品版本及其发布副本",
-  "updatedAt": "2026-11-30T16:07:04+08:00",
+  "updatedAt": "2026-11-30T17:03:38+08:00",
   "conversations": [
     {
       "id": "student-app-current-thread",
