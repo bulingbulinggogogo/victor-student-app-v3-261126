@@ -1,6 +1,6 @@
 window.STUDENT_APP_VERSIONS = {
   "schemaVersion": 2,
-  "revision": 41,
+  "revision": 43,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "versions": [
@@ -2691,11 +2691,171 @@ window.STUDENT_APP_VERSIONS = {
       "localFolderName": "学生端APP_v23_261130_1655",
       "localAvailable": true,
       "previousVersionLabel": "V22"
+    },
+    {
+      "id": "student-app-v24-261130-1717",
+      "version": "V24",
+      "name": "按有效展示与操作差异精简案例",
+      "generatedAt": "2026-11-30T17:26:25+08:00",
+      "ready": true,
+      "filesGenerated": true,
+      "firstDelivery": false,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "conversationIds": [
+        "student-app-current-thread"
+      ],
+      "caseCount": 39,
+      "studentVisibleCaseCount": 37,
+      "advancedCaseCount": 15,
+      "captureRecipeCount": 56,
+      "coverageMatrixRows": 342,
+      "defaultDraftCount": 160,
+      "bookCount": 4,
+      "bookPaperCaseCount": 176,
+      "savedBookAttempts": 28,
+      "remarks": "本地V24案例精简版，实际Demo同步。保留V23及523条旧新映射；不改已确认业务规则，未更新GitHub。",
+      "updates": [
+        {
+          "before": "49组523套，任务未公开和未解锁阶段机械组合答案公布、补交和各类历史。",
+          "after": "按实际展示与操作差异精简到39组342套；未公开96到4，未解锁202到113。"
+        },
+        {
+          "before": "每轮继续保留所有历史参数组合，默认列表冗长。",
+          "after": "可作答121套及截止后104套全部保留；存稿对照保留，非开放阶段只保留有效代表。"
+        },
+        {
+          "before": "旧编号不能直接表达合并关系。",
+          "after": "重新连续编号，保留523条原名称、新编号和合并原因；全部旧链接可解析到代表案例。"
+        },
+        {
+          "before": "案例清单仍引用V23的49组523套。",
+          "after": "Demo、外部工作台、HTML和Excel清单同步到V24，书籍案例及过程用例保持。"
+        }
+      ],
+      "verification": {
+        "status": "277项源码及受控DOM检查与Excel读回通过，原生页面待确认",
+        "filesGenerated": true,
+        "offlineTestsPassed": 277,
+        "offlineSuiteCount": 24,
+        "scriptSyntaxPassed": 6,
+        "browserVerified": false,
+        "audioVerified": false,
+        "excelNativeVerified": false,
+        "startupVerified": false,
+        "deployed": false,
+        "userAcceptance": "待用户本地确认",
+        "passed": [
+          "学生Demo实际任务从49到39，套题从523到342，不只是修改文档清单。",
+          "全部523个旧案例链接有代表用例对应，可作答及已截止的225个条件保持历史和权限。",
+          "未开放阶段合并181个冗余条件，保留有无存稿、记录与曾达标代表；每组至少两套，编号连续。",
+          "书籍4本176套及28条初始记录保持，15项过程用例保留。",
+          "24套共277项源码及受控DOM检查通过，案例、名称和时间范围Excel读回通过。"
+        ],
+        "notVerified": [
+          "原生浏览器排版、真实音频、手机与原生Excel界面未实测。"
+        ],
+        "testEvidence": [
+          "V24回归验证结果_261130_1717.json",
+          "V24案例精简验证_261130_1717.json",
+          "V24初次回归记录_261130_1717.json",
+          "V24编号入口断言重跑_261130_1717.json",
+          "V24同材料入口断言重跑_261130_1717.json",
+          "案例清单核对_261130_1717.json",
+          "Excel对照表验证_261130_1717.json",
+          "V24时间案例核对_261130_1717.json"
+        ]
+      },
+      "artifacts": [
+        {
+          "id": "student-app-v24-261130-1717-cases",
+          "label": "V24 全部案例清单",
+          "kind": "management",
+          "openable": false,
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "学生端APP_v24_261130_1717"
+        },
+        {
+          "id": "student-app-v24-261130-1717-books",
+          "label": "V24 书籍案例清单",
+          "kind": "management",
+          "openable": false,
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "学生端APP_v24_261130_1717"
+        },
+        {
+          "id": "student-app-v24-261130-1717-case-excel",
+          "label": "V24 案例与523条旧新编号对照",
+          "kind": "mapping-document",
+          "openable": false,
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "案例清单_261130_1717.xlsx"
+        },
+        {
+          "id": "student-app-v24-261130-1717-names",
+          "label": "V24 任务及试题名称对照",
+          "kind": "mapping-document",
+          "openable": false,
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "任务与试题名称对照_261130_1717.xlsx"
+        },
+        {
+          "id": "student-app-v24-261130-1717-compaction",
+          "label": "V24 精简说明与覆盖范围",
+          "kind": "mapping-document",
+          "openable": false,
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "案例精简说明与覆盖_261130_1717.md"
+        },
+        {
+          "id": "student-app-v24-261130-1717-rules",
+          "label": "V24 书籍规则",
+          "kind": "mapping-document",
+          "openable": false,
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "学生端APP书籍规则补充_v24_261130_1717.md"
+        },
+        {
+          "id": "student-app-v24-261130-1717-teacher",
+          "label": "V24 教师任务配置",
+          "kind": "management",
+          "openable": false,
+          "ownerConversationId": "student-app-current-thread",
+          "status": "本地实体文件已生成并核对",
+          "note": "未更新GitHub，原生页面待确认。",
+          "displayName": "学生端APP_v24_261130_1717"
+        }
+      ],
+      "online": {
+        "url": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v24_261130_1717/index.html",
+        "workbenchUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v24_261130_1717/workbench_261126_1035.html",
+        "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
+        "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
+        "branch": "main",
+        "status": "V24文件已准备，GitHub Pages发布待完成",
+        "browserVerified": false,
+        "audioVerified": false
+      },
+      "localFolderName": "学生端APP_v24_261130_1717",
+      "localAvailable": true,
+      "previousVersionLabel": "V23"
     }
   ],
   "catalogMode": "public",
   "catalogScope": "学生端APP 新demo制作项目：跨对话统一收录已核实产品版本及其发布副本",
-  "updatedAt": "2026-11-30T17:15:20+08:00",
+  "updatedAt": "2026-11-30T17:26:25+08:00",
   "conversations": [
     {
       "id": "student-app-current-thread",
