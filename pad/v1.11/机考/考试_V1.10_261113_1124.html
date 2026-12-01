@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>听力机考</title>
+<link rel="stylesheet" href="机考版式_261109_1247.css">
+</head>
+<body>
+<section class="stage" id="app" aria-label="听力机考">
+  <main class="exam-main" tabindex="-1"></main>
+  <aside class="sidebar">
+    <img class="avatar" alt="考生头像">
+    <nav class="exam-nav" aria-label="答题卡"></nav>
+    <div class="volume">
+      <div class="volume-title">音量调节</div>
+      <div class="volume-slider">
+        <svg class="speaker" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 10h5l7-6v20l-7-6H2Z"/><path d="M17 9q4 5 0 10M21 5q7 9 0 18" stroke="#404040" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg>
+        <input aria-label="音量" type="range" min="0" max="1" step=".01" value=".75">
+      </div>
+      <button class="speed-pill" data-action="speed-menu" aria-haspopup="listbox" aria-expanded="false">倍速1.0x</button>
+      <div class="speed-dropdown" hidden role="listbox" aria-label="播放倍速"></div>
+    </div>
+  </aside>
+  <button class="button skip notice-fixed-skip" data-action="notice-skip" hidden>跳过</button>
+  <button class="simulate" data-action="simulate" hidden><span>模拟答题</span></button>
+  <button class="close-circle" data-action="exit" aria-label="退出机考"><img alt=""></button>
+  <div class="check-actions" hidden>
+    <button class="button outline" data-page="prev">上一页</button>
+    <button class="button next" data-page="next">下一页</button>
+    <button class="button" data-action="skip-check">跳过</button>
+  </div>
+  <footer class="footer">
+    <i class="dot" aria-hidden="true"></i><span class="footer-label"></span>
+    <span class="wave" aria-hidden="true" hidden></span><strong class="count" hidden></strong>
+  </footer>
+  <div class="audio-error" role="alert" hidden><span></span><button data-action="retry-audio">重试播放</button></div>
+</section>
+<dialog id="exit-dialog" class="modal exit" aria-labelledby="quit-title">
+  <button class="close-circle" data-dialog="cancel" aria-label="关闭提示"><img alt=""></button>
+  <h2 id="quit-title">提示</h2><p>确认退出模考？退出后不保存进度</p>
+  <div class="modal-actions"><button class="button outline" data-dialog="cancel">取 消</button><button class="button" data-dialog="exit-confirm">确 定</button></div>
+</dialog>
+<dialog id="volume-dialog" class="modal confirm" aria-labelledby="volume-title">
+  <button class="close-circle" data-dialog="volume-cancel" aria-label="关闭提示"><img alt=""></button>
+  <h2 id="volume-title">提示</h2><p>请确定您的放音音量大小是否调至合适位置？</p><p>点击 <b>[确定]</b> 完成试音，等待考试正式开始</p><p>点击 <b>[取消]</b> 可返回重新试音，调整界面右下角得放音音量</p>
+  <div class="modal-actions"><button class="button outline" data-dialog="volume-cancel">取消</button><button class="button" data-dialog="volume-confirm">确定</button></div>
+</dialog>
+<audio id="exam-audio" preload="auto" playsinline></audio>
+<script src="机考试题与阶段_261109_1247.js"></script>
+<script src="机考运行_V1.10_261113_1124.js"></script>
+</body></html>

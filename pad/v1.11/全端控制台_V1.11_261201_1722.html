@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>学生端 Pad · 全端控制台</title>
+<style>
+:root{font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#172941;background:#edf1f6}
+*{box-sizing:border-box}body{margin:0;display:flex;flex-direction:column;height:100dvh}button,select,input{font:inherit}button,select,.link{min-height:36px;border:1px solid #cdd6e2;border-radius:6px;color:#253c56;background:#fff;padding:7px 10px}button,.link,select{cursor:pointer}button:hover:not(:disabled),.link:hover{background:#f0f6fc;border-color:#9bb4d3}button:disabled,select:disabled,input:disabled{cursor:default;opacity:.4}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #75b9ff;outline-offset:2px}
+.primary{background:#2467ba;border-color:#2467ba;color:#fff}.primary:hover:not(:disabled){background:#1759a9}.link{display:inline-flex;align-items:center;text-decoration:none}
+header{background:#fff;display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid #d8e0e9;flex:none}h1{font-size:17px;font-weight:650;margin:0 auto 0 0}main{display:grid;grid-template-columns:minmax(0,1fr) 318px;min-height:0;flex:1}main.wide{grid-template-columns:minmax(0,1fr)}main.wide aside{display:none}.preview{display:flex;align-items:center;justify-content:center;padding:12px;min-width:0;min-height:0;overflow:hidden}.canvas{position:relative;background:#fff;box-shadow:0 3px 18px #0e284a12;flex:none;overflow:hidden}.canvas iframe{position:absolute;top:0;left:0;border:0;background:#fff;width:1280px;height:800px;transform-origin:top left}
+aside{overflow:auto;background:#fff;border-left:1px solid #d8e0e9;padding:0 17px 12px}section{padding:15px 0;border-bottom:1px solid #e4e9ef}section:last-child{border:0}h2{margin:0 0 9px;font-size:14px}p{margin:5px 0;color:#556579;font-size:12px;line-height:1.6}.state strong{font-size:18px;line-height:1.35}.row{display:flex;gap:7px;align-items:center}.row + .row{margin-top:7px}.row>button{flex:1;min-width:0}.row select{min-width:0;flex:1}.row select+button{flex:none}.col{display:grid;gap:6px}.shortcuts{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.shortcuts button{min-height:30px;padding:3px 8px;font-size:12px}.sub{color:#69798d;font-size:12px}.statusline{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}.statusline h2{margin:0}.statusline output{color:#566b81;font-variant-numeric:tabular-nums;font-size:12px}input[type=range]{width:100%;accent-color:#2467ba;cursor:pointer}.volume{margin-top:8px}.volume input{width:100%;min-width:0}.sound{margin-top:8px}.sound select{margin-left:auto;width:96px;flex:none}.message{min-height:1.4em;color:#5e7085}.setting-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.setting-actions button:only-child{grid-column:span 2}.fail{background:#fff8e8;padding:10px;border:1px solid #e4d2a8;line-height:1.55}.fail a{color:#185fa4}.feedback{color:#2a6092;min-height:0}.feedback:not(:empty){padding-top:8px}[hidden]{display:none!important}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr) 260px}aside{padding-inline:12px}header{padding:8px 10px}.preview{padding:6px}.row>button{font-size:12px}}@media(max-width:610px){body{height:auto;min-height:100dvh}main{display:flex;flex-direction:column}.preview{height:63vw;padding:4px;min-height:200px}aside{border-left:0;border-top:1px solid #d8e0e9;overflow:visible}.link,header button{min-height:32px;font-size:12px;padding:5px 7px}h1{font-size:15px}section{padding:12px 0}}
+</style></head>
+<body data-entry="学生端PAD_Demo_V1.11_261201_1722.html">
+<header><h1>学生端 Pad · 全端控制台</h1><a class="link" id="clean" target="_blank" rel="noopener">打开学生端</a><a class="link" id="workbench" href="任务与案例工作台_V1.11_261201_1722.html" target="_blank" rel="noopener">配置与案例</a><a class="link" href="../versions/#pure-v1-11" target="_blank" rel="noopener">版本中心</a><button id="collapse" aria-expanded="true" aria-controls="panel">收起控制台</button></header>
+<main id="workspace"><div class="preview"><div class="canvas"><iframe id="student" allow="autoplay" title="学生端 Pad 预览"></iframe></div></div><aside id="panel">
+<section class="state"><h2>当前页面</h2><strong id="title">正在打开学生端</strong><p id="subtitle"></p><div class="fail" id="failure" hidden>学生端尚未连接。请刷新页面，或从版本中心重新打开「全端控制台」。<br><a href="../versions/#pure-v1-11">打开版本中心</a></div></section>
+<section><h2>场景导航</h2><div class="row"><select id="scene" aria-label="选择场景">
+<optgroup label="学生页面"><option value="home">首页</option><option value="books">我的书籍</option><option value="tasks">练习中心</option><option value="task-detail">当前任务详情</option><option value="history">历史练习</option><option value="ai">AI 听力自习室</option><option value="map">分级听力地图</option><option value="me">我的</option><option value="wrong">错题集</option></optgroup><optgroup label="当前任务"><option value="task-start">按教师指定模式作答</option><option value="report">当前套题最新成绩单</option><option value="analysis">当前套题解析</option></optgroup></select><button id="go" class="primary">进入场景</button></div><p>任务按教师指定模式开始；书籍从目录进入后可选三模式。切换场景会重新载入预览，机考未交卷进度不保留。</p></section>
+<section id="stages" hidden><h2 id="stage-label">阶段定位</h2><div class="col"><select id="paper" aria-label="定位试卷" hidden></select><div class="row"><select id="stage" aria-label="定位阶段或题号"></select><button id="jump">定位</button></div></div>
+<div id="quick" class="shortcuts" hidden><button data-quick="trialGuide">试听</button><button data-quick="notice">说明</button><button data-quick="first">短对话</button><button data-quick="long">长对话</button><button data-quick="check">本卷检查</button></div></section>
+<section id="playback" hidden><div class="statusline"><h2 id="timeLabel">播放与计时</h2><output id="time"></output></div><input id="seek" aria-label="时间进度" type="range" min="0" max="1" step=".1"><div class="row"><button id="back">−10秒</button><button id="play" class="primary">播放</button><button id="forward">＋10秒</button></div>
+<div class="row sound" id="speedRow"><label for="speed">播放倍速</label><select id="speed"></select></div><div id="volumeRow" class="volume"><div class="statusline"><label for="volume">音量</label><output id="volumeText"></output></div><input id="volume" type="range" min="0" max="1" step=".01"></div></section>
+<section id="actions" hidden><h2>当前操作</h2><div class="setting-actions" id="actionBtns"></div></section><p class="feedback" id="feedback" role="status"></p>
+</aside></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), frame=$('student'), entry=document.body.dataset.entry;
+const inherited=new URLSearchParams(location.search);
+function linked(path){const u=new URL(path,location.href);for(const key of ['case','task','paper'])if(inherited.has(key))u.searchParams.set(key,inherited.get(key));return u;}
+$('clean').href=linked(entry).href;$('workbench').href=linked('任务与案例工作台_V1.11_261201_1722.html').href;
+const actionLabels={start:'从此开始',next:'下一阶段',repeat:'重播本阶段',finish:'以当前答案交卷',simulate:'模拟答题',submit:'提交本次作答',analysis:'查看题目解析','back-report':'返回成绩单','trial-replay':'重播试听例音','preflight-skip':'跳过当前环节'};
+let last=null, optionsKey='', actionsKey='', dirty=false, seekDrag=false, timer=0, feedbackTimer=0, loadTime=0;
+function api(){try{return frame.contentWindow.VictorPadConsole;}catch{return null;}}
+function command(action,value){
+ const bridge=api();
+ if(!bridge) return false;
+ const ok=bridge.command(action,value);
+ if(!ok)feedback('当前状态已变化，请重新选择操作。');
+ refresh();
+ return ok;
+}
+function feedback(message){clearTimeout(feedbackTimer);$('feedback').textContent=message;feedbackTimer=setTimeout(()=>$('feedback').textContent='',3500);}
+function preview(scene){
+ clearInterval(timer);last=null;optionsKey='';actionsKey='';dirty=false;loadTime=Date.now();
+ $('title').textContent='正在打开学生端';$('subtitle').textContent='';
+ for(const id of ['actions','playback','stages'])$(id).hidden=true;
+ const url=linked(entry);for(const key of ['capture','entry','book','bookPaper'])if(inherited.has(key))url.searchParams.set(key,inherited.get(key));url.searchParams.set('review','1');if(scene)url.searchParams.set('scene',scene);
+ frame.src=url;feedback('');
+}
+function canvasSize(){
+ const region=document.querySelector('.preview'), css=getComputedStyle(region);
+ const scale=Math.max(.05,Math.min((region.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight))/1280,(region.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom))/800));
+ const canvas=document.querySelector('.canvas');
+ canvas.style.width=1280*scale+'px';canvas.style.height=800*scale+'px';frame.style.transform='scale('+scale+')';
+}
+function opts(select,items){
+ const signature=JSON.stringify(items);
+ if(select.dataset.items===signature) return;
+ select.dataset.items=signature;
+ select.replaceChildren(...items.map(([value,label])=>new Option(label,value)));
+}
+const time=s=>{s=Math.floor(Math.max(0,s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function sections(s){
+ const available=s.stages||[];
+ const has=action=>s.actions.includes(action), machine=s.mode==='machine';
+ $('stages').hidden=!has('jump');$('quick').hidden=!machine;
+ $('stage-label').textContent=s.mode==='analysis'?'解析题号':'阶段定位';
+ if(has('jump')){
+   const paperSelect=$('paper'), ids=machine?[...new Set(available.map(x=>x.paperId).filter(Boolean))]:[];
+   opts(paperSelect,ids.map(id=>[id,id==='single'?'单卷':id+'卷']));paperSelect.hidden=ids.length<2;
+   if(!dirty && ids.includes(s.paperId))paperSelect.value=s.paperId;
+   const selected=paperSelect.value;
+   const stages=available.filter(x=>!machine||!selected||x.paperId===selected);
+   opts($('stage'),stages.map(x=>[String(x.index),x.label]));
+   if(!dirty && stages.some(x=>x.index===s.index))$('stage').value=String(s.index);
+   if(machine) document.querySelectorAll('[data-quick]').forEach(b=>b.disabled=!quickStage(b.dataset.quick,available,selected));
+ }
+ $('playback').hidden=!has('play')&&!has('volume')&&!has('speed')&&!has('seek');
+ $('play').textContent=s.paused?'播放':'暂停';$('play').disabled=!has('play');
+ $('back').disabled=$('forward').disabled=$('seek').disabled=!has('seek');$('time').textContent=time(s.position)+' / '+time(s.duration);
+ $('timeLabel').textContent=s.mode==='exercise'?'整卷时间轴':s.mode==='analysis'?'本题录音':'当前音频与计时';
+ if(!seekDrag){$('seek').max=s.duration||1;$('seek').value=s.position||0;}
+ $('speedRow').hidden=!has('speed');if(has('speed')){opts($('speed'),s.speeds.map(n=>[String(n),Number.isInteger(n)?n.toFixed(1)+'×':n+'×']));$('speed').value=s.speed;}
+ $('volumeRow').hidden=!has('volume');if(has('volume')){$('volumeText').textContent=Math.round(s.volume*100)+'%';$('volume').value=s.volume;}
+ const relevant=Object.keys(actionLabels).filter(key=>{
+   if(machine&&key==='repeat')return has('jump')&&s.index>=0&&s.duration>0;
+   if(machine&&key==='finish')return false;
+   return has(key);
+ });
+ const key=s.mode+':'+relevant.join(',');$('actions').hidden=!relevant.length;
+ if(key!==actionsKey){
+   $('actionBtns').replaceChildren(...relevant.map(action=>{const button=document.createElement('button');button.type='button';button.dataset.action=action;
+      button.textContent=action==='simulate'&&s.mode==='machine'?'模拟本卷 · 检查5秒':action==='next'&&s.mode==='analysis'?'下一题':action==='next'&&s.mode==='exercise'?'下一音频阶段':actionLabels[action];return button;}));actionsKey=key;
+ }
+}
+function quickStage(key,stages,paper){
+ const same=stages.filter(x=>x.paperId===paper);
+ if(['trialGuide','notice'].includes(key)) return stages.find(x=>x.kind===key);
+ if(key==='first')return same.find(x=>x.kind==='read'&&x.page===0);
+ if(key==='long')return same.find(x=>x.kind==='instruction'&&x.page===1);
+ return same.find(x=>x.kind===key);
+}
+function refresh(){
+ const bridge=api(), failed=!bridge&&(location.protocol==='file:'||Date.now()-loadTime>4500);
+ $('failure').hidden=!failed;
+ if(!bridge){if(failed)$('title').textContent='未连接学生端';return;}
+ const s=bridge.getState();if(last&&last.mode!==s.mode)dirty=false;last=s;
+ $('title').textContent=s.title;$('subtitle').textContent=s.subtitle||'';sections(s);
+}
+$('go').onclick=()=>preview($('scene').value);
+$('collapse').onclick=()=>{const wide=$('workspace').classList.toggle('wide');$('collapse').textContent=wide?'展开控制台':'收起控制台';$('collapse').setAttribute('aria-expanded',String(!wide));canvasSize();};
+frame.addEventListener('load',()=>{clearInterval(timer);refresh();timer=setInterval(refresh,300);});
+$('paper').onchange=()=>{dirty=true;refresh();};$('stage').onchange=()=>{dirty=true;};
+$('jump').onclick=()=>{const index=Number($('stage').value);dirty=false;command('jump',index);};
+$('quick').onclick=e=>{const b=e.target.closest('[data-quick]');if(!b||!last)return;const item=quickStage(b.dataset.quick,last.stages,$('paper').value);if(item){dirty=false;command('jump',item.index);}};
+$('actionBtns').onclick=e=>{const b=e.target.closest('[data-action]');if(!b||!last)return;
+ dirty=false;
+ const key=b.dataset.action;
+ if(key==='repeat') command('jump',last.index);
+ else if(key==='finish') {
+    const checks=last.stages.filter(x=>x.kind==='check');
+    const final=checks[checks.length-1];
+    if(final&&command('jump',final.index))command('next');
+ } else command(key);};
+$('back').onclick=()=>{if(last)command('seek',Math.max(0,last.position-10));};$('forward').onclick=()=>{if(last)command('seek',Math.min(last.duration,last.position+10));};$('play').onclick=()=>command('play');
+$('seek').onpointerdown=()=>{seekDrag=true;};$('seek').oninput=()=>{$('time').textContent=time(Number($('seek').value))+' / '+time(last?.duration);};
+$('seek').onchange=()=>{seekDrag=false;command('seek',Number($('seek').value));};$('seek').onpointercancel=()=>{seekDrag=false;};
+$('volume').oninput=()=>command('volume',Number($('volume').value));$('speed').onchange=()=>command('speed',Number($('speed').value));
+new ResizeObserver(canvasSize).observe(document.querySelector('.preview'));window.addEventListener('pagehide',()=>{clearInterval(timer);clearTimeout(feedbackTimer);});
+canvasSize();const initialScene=inherited.get('scene')||(inherited.has('capture')||inherited.has('entry')?'':inherited.has('task')?'task-detail':'home');if(initialScene)$('scene').value=initialScene;preview(initialScene);
+</script></body></html>
