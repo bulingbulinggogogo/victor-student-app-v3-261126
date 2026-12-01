@@ -2714,7 +2714,7 @@ window.STUDENT_APP_VERSIONS = {
       "bookCount": 4,
       "bookPaperCaseCount": 176,
       "savedBookAttempts": 28,
-      "remarks": "本地V24案例精简版，实际Demo同步。保留V23及523条旧新映射；不改已确认业务规则，未更新GitHub。",
+      "remarks": "V24 已部署至原仓库；原首页进入V24，V23及其他历史版本保留。277项相关回归、6项脚本语法、远端文件一致性检查通过；真实浏览器及音频待验收。",
       "updates": [
         {
           "before": "49组523套，任务未公开和未解锁阶段机械组合答案公布、补交和各类历史。",
@@ -2743,7 +2743,7 @@ window.STUDENT_APP_VERSIONS = {
         "audioVerified": false,
         "excelNativeVerified": false,
         "startupVerified": false,
-        "deployed": false,
+        "deployed": true,
         "userAcceptance": "待用户本地确认",
         "passed": [
           "学生Demo实际任务从49到39，套题从523到342，不只是修改文档清单。",
@@ -2773,8 +2773,8 @@ window.STUDENT_APP_VERSIONS = {
           "kind": "management",
           "openable": false,
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
-          "note": "未更新GitHub，原生页面待确认。",
+          "status": "已随V24发布到GitHub Pages",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP_v24_261130_1717"
         },
         {
@@ -2783,8 +2783,8 @@ window.STUDENT_APP_VERSIONS = {
           "kind": "management",
           "openable": false,
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
-          "note": "未更新GitHub，原生页面待确认。",
+          "status": "已随V24发布到GitHub Pages",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP_v24_261130_1717"
         },
         {
@@ -2793,8 +2793,8 @@ window.STUDENT_APP_VERSIONS = {
           "kind": "mapping-document",
           "openable": false,
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
-          "note": "未更新GitHub，原生页面待确认。",
+          "status": "已随V24发布到GitHub Pages",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "案例清单_261130_1717.xlsx"
         },
         {
@@ -2803,8 +2803,8 @@ window.STUDENT_APP_VERSIONS = {
           "kind": "mapping-document",
           "openable": false,
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
-          "note": "未更新GitHub，原生页面待确认。",
+          "status": "已随V24发布到GitHub Pages",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "任务与试题名称对照_261130_1717.xlsx"
         },
         {
@@ -2813,8 +2813,8 @@ window.STUDENT_APP_VERSIONS = {
           "kind": "mapping-document",
           "openable": false,
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
-          "note": "未更新GitHub，原生页面待确认。",
+          "status": "已随V24发布到GitHub Pages",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "案例精简说明与覆盖_261130_1717.md"
         },
         {
@@ -2823,8 +2823,8 @@ window.STUDENT_APP_VERSIONS = {
           "kind": "mapping-document",
           "openable": false,
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
-          "note": "未更新GitHub，原生页面待确认。",
+          "status": "已随V24发布到GitHub Pages",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP书籍规则补充_v24_261130_1717.md"
         },
         {
@@ -2833,9 +2833,18 @@ window.STUDENT_APP_VERSIONS = {
           "kind": "management",
           "openable": false,
           "ownerConversationId": "student-app-current-thread",
-          "status": "本地实体文件已生成并核对",
-          "note": "未更新GitHub，原生页面待确认。",
+          "status": "已随V24发布到GitHub Pages",
+          "note": "本版实体文件已发布；真实页面及原生Excel显示待验收。",
           "displayName": "学生端APP_v24_261130_1717"
+        },
+        {
+          "id": "student-app-v24-github-release-261201_1353",
+          "label": "V24 GitHub发布副本和验证记录",
+          "kind": "release-copy",
+          "openable": false,
+          "status": "Pages发布成功",
+          "note": "关联产品V24，仅适配发布副本的管理入口；原始V24代码不改。",
+          "displayName": "GitHub_V24发布_261201_1353"
         }
       ],
       "online": {
@@ -2844,9 +2853,15 @@ window.STUDENT_APP_VERSIONS = {
         "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
         "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
         "branch": "main",
-        "status": "V24文件已准备，GitHub Pages发布待完成",
+        "commit": "03e1ff3023e1b7407656984c2a67381f320c88b4",
+        "runUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126/actions/runs/46586687716",
+        "deployedAt": "2026-12-01T05:57:49Z",
+        "checkedAt": "2026-12-01T13:57:54+08:00",
+        "status": "GitHub Pages build与deploy成功；原首页进入V24，真实页面交互与音频待验收",
+        "httpVerified": false,
         "browserVerified": false,
-        "audioVerified": false
+        "audioVerified": false,
+        "catalogSource": "本地规范索引的公开投影"
       },
       "localFolderName": "学生端APP_v24_261130_1717",
       "localAvailable": true,
@@ -2855,7 +2870,7 @@ window.STUDENT_APP_VERSIONS = {
   ],
   "catalogMode": "public",
   "catalogScope": "学生端APP 新demo制作项目：跨对话统一收录已核实产品版本及其发布副本",
-  "updatedAt": "2026-11-30T17:26:25+08:00",
+  "updatedAt": "2026-12-01T13:57:54+08:00",
   "conversations": [
     {
       "id": "student-app-current-thread",
