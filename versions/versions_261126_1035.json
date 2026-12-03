@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "revision": 56,
+  "revision": 57,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "catalogMode": "public",
@@ -952,14 +952,17 @@
         "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
         "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
         "branch": "main",
-        "status": "V25文件已准备，GitHub Pages发布待完成"
+        "commit": "1222c627d35b514677efdb5fad35491692173ffa",
+        "runUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126/actions/runs/47008501475",
+        "deployedAt": "2026-12-03T01:06:03Z",
+        "status": "GitHub Pages发布成功；Chrome确认V25入口、印章加载及整卡点击"
       },
       "verification": {
         "status": "三份原图逐字节校验、38项代码及受控DOM检查通过；原生排版待确认",
         "userAcceptance": "待用户本地确认",
-        "browserVerified": false,
+        "browserVerified": true,
         "audioVerified": false,
-        "deployed": false
+        "deployed": true
       }
     }
   ]
