@@ -1,6 +1,6 @@
 window.STUDENT_APP_VERSIONS = {
   "schemaVersion": 2,
-  "revision": 63,
+  "revision": 71,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "catalogMode": "public",
@@ -1173,6 +1173,274 @@ window.STUDENT_APP_VERSIONS = {
         "browserVerified": false,
         "audioVerified": false,
         "deployed": true
+      }
+    },
+    {
+      "id": "student-app-v31-261203-1545",
+      "version": "V31",
+      "name": "会议修改全清单核对与考试设置修复版",
+      "generatedAt": "2026-12-03T15:58:41+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V30",
+      "updates": [
+        {
+          "before": "考试学习设置被旧CSS强制隐藏。",
+          "after": "删除旧隐藏规则，恢复考试右上角学习设置，仅保留倍速。"
+        },
+        {
+          "before": "原页面模式刷新可能再次隐藏倍速组。",
+          "after": "统一在每次原页面模式刷新后重设组显隐，考试只保留倍速，练习保留主指令跳过。"
+        },
+        {
+          "before": "跳过主指令功能仍有跳过指令及包含段落指令的旧说明。",
+          "after": "选项称跳过主指令，默认关闭，说明段落指令仍正常播放。"
+        },
+        {
+          "before": "书籍到期时存稿已删，但作答和重做仍停留在旧题页。",
+          "after": "到期立即停止并结束会话，回对应任务列表或书籍目录；解析回只读已有成绩单。"
+        },
+        {
+          "before": "旧保存成绩入口仍可调用虚构成绩单兜底。",
+          "after": "兼容入口仅允许打开持久记录；无记录回列表，不再调用合成结果路径。"
+        },
+        {
+          "before": "未公开任务卡片和首页数量仍可出现。",
+          "after": "任务列表、分类和首页数量按公开时间过滤，模型阻止未公开任务作答与提交。"
+        }
+      ],
+      "verification": {
+        "status": "72条逐项核对，修复6项不一致；92项原有、14项补充、20项静态HTTP检查通过；实际浏览器未验收",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v32-261203-1617",
+      "version": "V32",
+      "name": "答题卡入口及过期只读与成绩单权限修复版",
+      "generatedAt": "2026-12-03T16:26:59+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V31",
+      "updates": [
+        {
+          "before": "考试全局样式可在提交及返回列表后继续显示右侧答题卡。",
+          "after": "限定为有效作答会话与作答页；提交、返回、切页后隐藏禁用入口并关闭抽屉。"
+        },
+        {
+          "before": "有效书籍显示使用中，过期关联任务缺少统一标签。",
+          "after": "所有使用中标签删除；书籍内外和过期任务卡片、摘要统一灰色已过期标签及有效期。"
+        },
+        {
+          "before": "作业过期列表未与书籍共用只读样式。",
+          "after": "共用过期只读列表样式；有记录仅我的作答，无记录无作答按钮，过期存稿删除。"
+        },
+        {
+          "before": "过期成绩单仍显示休息一下。",
+          "after": "过期书籍与关联任务的成绩单隐藏休息一下；有效期内保留。"
+        },
+        {
+          "before": "重做或同类题结果返回可能回上一成绩单或解析。",
+          "after": "所有成绩单返回均进入对应任务套题列表或原书籍目录。"
+        },
+        {
+          "before": "错题重做仍受截止/补交、重做后隐藏、同类题结果等额外限制。",
+          "after": "错题重做与解析同权限，截止不再限制重做；全对点击提示无错题，同类题重做只改自身结果；首次提交P01/P02仍保留。"
+        }
+      ],
+      "verification": {
+        "status": "120项规则及受控DOM/CSS检查、19项静态HTTP通过；真实浏览器未实测",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v33-261203-1632",
+      "version": "V33",
+      "name": "全部删除休息一下按钮版",
+      "generatedAt": "2026-12-03T16:34:24+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V32",
+      "updates": [
+        {
+          "before": "有效书籍及其任务成绩单仍显示休息一下，仅过期时隐藏。",
+          "after": "不再创建休息一下，删除其专属事件和样式；所有成绩单通过左上角返回对应套题列表。"
+        }
+      ],
+      "verification": {
+        "status": "120项规则与受控DOM/CSS、19项静态HTTP检查通过；真实浏览器未实测",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v34-261203-1635",
+      "version": "V34",
+      "name": "弹窗外关闭与播放器及过期案例完善版",
+      "generatedAt": "2026-12-03T16:53:15+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V33",
+      "updates": [
+        {
+          "before": "确认弹窗无统一外部关闭，补交状态可能在取消后停留等待。",
+          "after": "点击弹窗外只关闭并恢复触发前会话、播放、计时及原答题卡，不提交、不放弃；复原补交等待标记，内部点击不关闭，不穿透。"
+        },
+        {
+          "before": "答题卡、设置、词汇抽屉只依赖局部遮罩关闭。",
+          "after": "统一支持点击内容外关闭，包括页面其他区域，保留已主动选择的即时设置。"
+        },
+        {
+          "before": "考试仅倍速设置仍沿用304px最小高度。",
+          "after": "删除固定最小高度，内容自适应并限高滚动，不留固定大片空白。"
+        },
+        {
+          "before": "练习进度仅在英文片段出现，标签与进度不能同时看到。",
+          "after": "练习连续显示可播放音频进度，提示在上方、当前/总时长在最右；可拖动且保留暂停/播放状态，考试不可拖动。"
+        },
+        {
+          "before": "过期只配置一组未完成案例，且未截止过期任务被强制归入历史。",
+          "after": "书籍有效期和任务完成/截止分别计算；保留T10过期未完成，新增T15过期已完成、T16过期未截止待完成，三组均只读。"
+        }
+      ],
+      "verification": {
+        "status": "139项规则及受控DOM/CSS检查、19项静态HTTP通过；真实浏览器未验收",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v35-261203-1657",
+      "version": "V35",
+      "name": "过期作业答题卡提示及来源保留修复版",
+      "generatedAt": "2026-12-03T17:01:00+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V34",
+      "updates": [
+        {
+          "before": "答题卡只检查report.bookId，作业来源漏判后误走打开过期书籍目录的分支。",
+          "after": "答题卡共用reportReviewAllowed校验；过期作业与书籍均只弹相同过期提示，关闭保持原成绩单；解析/重做入口也移除目录跳转。"
+        }
+      ],
+      "verification": {
+        "status": "145项规则及受控DOM/CSS、19项静态HTTP检查通过；实际浏览器未实测",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v36-261203-1704",
+      "version": "V36",
+      "name": "书籍与任务时间约束及合法案例修正版",
+      "generatedAt": "2026-12-03T17:12:50+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V35",
+      "updates": [
+        {
+          "before": "错误构造T16：任务未截止但书籍已过期。",
+          "after": "删除T16，保留T10过期未完成和T15过期已完成；15组任务、30套题。"
+        },
+        {
+          "before": "原过期任务截止与书籍到期相同，历史书籍部分种子记录在到期后。",
+          "after": "任务截止提前到书籍到期前，所有初始任务/套题及历史记录通过时间边界检查。"
+        },
+        {
+          "before": "工作台可缩短书籍有效期制造矛盾数据。",
+          "after": "任务截止必须早于书籍到期，套题解锁在任务时间内；任务/书籍更新、重新关联和复位同样校验，失败不修改数据。"
+        },
+        {
+          "before": "模拟过期通过将到期日期设为当前时间之前。",
+          "after": "改为推进演示业务时钟至自然到期，不改书籍有效期或电脑时间。"
+        }
+      ],
+      "verification": {
+        "status": "153项规则/受控DOM检查、19项静态HTTP通过；实际浏览器未实测",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v37-261203-1714",
+      "version": "V37",
+      "name": "正式作答分页与片段播放器及我的页修复版",
+      "generatedAt": "2026-12-03T17:26:17+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V36",
+      "updates": [
+        {
+          "before": "我的页保留200px固定头部和空设置容器，学生资料下方留白过大。",
+          "after": "移除空容器，头部按内容高度收缩，资料与下方入口保留正常间距。"
+        },
+        {
+          "before": "考试按当前录音过滤短对话，只显示一道题。",
+          "after": "正式练习和考试短对话同页；一个录音稿一页只应用于错题重做及同类题。"
+        },
+        {
+          "before": "练习进度为整套长进度，考试指令阶段进度隐藏、英文阶段提示缺失，样式不统一。",
+          "after": "考试和练习共用当前指令或录音稿的进度、上方提示、右侧时间；练习可拖当前片段，考试不可拖。"
+        }
+      ],
+      "verification": {
+        "status": "161项规则/受控DOM检查、19项静态HTTP通过；实际浏览器未实测",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v38-261203-1734",
+      "version": "V38",
+      "name": "音频提示去除倒计时版",
+      "generatedAt": "2026-12-03T17:36:16+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V37",
+      "updates": [
+        {
+          "before": "读题、答题、检查提示后附带剩余倒计时。",
+          "after": "练习和考试均仅显示请阅读相关小题、请回答、请检查；右侧片段当前时间/总时长保留，内部等待与播放衔接不变。"
+        }
+      ],
+      "online": {
+        "url": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v38_261203_1734/index.html",
+        "workbenchUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v38_261203_1734/workbench_261203_1734.html",
+        "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
+        "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
+        "branch": "main",
+        "status": "V38发布准备完成，Pages部署待完成"
+      },
+      "verification": {
+        "status": "本轮15项播放器与页面受控检查、19项静态HTTP检查通过；原生浏览器未实测",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
       }
     }
   ]
