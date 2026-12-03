@@ -1,6 +1,6 @@
 window.STUDENT_APP_VERSIONS = {
   "schemaVersion": 2,
-  "revision": 62,
+  "revision": 63,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "catalogMode": "public",
@@ -1162,14 +1162,17 @@ window.STUDENT_APP_VERSIONS = {
         "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
         "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
         "branch": "main",
-        "status": "V30发布准备完成，Pages部署待完成"
+        "commit": "71ed6f0d58a6ad1ac9a3e6b64f47fac2230cb1dd",
+        "runUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126/actions/runs/47058631232",
+        "deployedAt": "2026-12-03T07:39:06Z",
+        "status": "GitHub Pages发布成功；浏览器交互与真实音频另记验收结果"
       },
       "verification": {
         "status": "92项规则与受控DOM集成、19项静态与HTTP检查通过；实际浏览器未实测",
         "userAcceptance": "待用户本地确认",
         "browserVerified": false,
         "audioVerified": false,
-        "deployed": false
+        "deployed": true
       }
     }
   ]
