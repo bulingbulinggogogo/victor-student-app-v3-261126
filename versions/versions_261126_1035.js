@@ -1,6 +1,6 @@
 window.STUDENT_APP_VERSIONS = {
   "schemaVersion": 2,
-  "revision": 57,
+  "revision": 62,
   "projectId": "victor-student-app-new-demo-261126-1035",
   "projectName": "学生端APP 新Demo",
   "catalogMode": "public",
@@ -963,6 +963,213 @@ window.STUDENT_APP_VERSIONS = {
         "browserVerified": true,
         "audioVerified": false,
         "deployed": true
+      }
+    },
+    {
+      "id": "student-app-v26-261203-1350",
+      "version": "V26",
+      "name": "会议规则简化与错题重做回写版",
+      "generatedAt": "2026-12-03T14:06:47+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V25",
+      "updates": [
+        {
+          "before": "学生端按达标及答案公布控制完成与解析。",
+          "after": "成功提交即完成、提交后可看解析；删除达标、公布状态及空成绩单。"
+        },
+        {
+          "before": "考试固定倍速、独立指令页、两分钟检查和强制交卷。",
+          "after": "两种模式指令时显示题目但保留音频；考试仅倍速设置，音频结束可补答，不限时、不自动交卷，全部答完可提前提交。"
+        },
+        {
+          "before": "答题卡底部提交隐藏。",
+          "after": "恢复绿色提交，漏答灰色禁用，与最后题页共用提交规则。"
+        },
+        {
+          "before": "首次作答退出与用时处理不统一。",
+          "after": "所有退出保留首次进度、主动可放弃；离开停止计时、恢复继续；任务截止保留存稿，书籍到期才清除相关存稿。"
+        },
+        {
+          "before": "错题练习生成独立结果，不更新原分数。",
+          "after": "错题重做按材料分组，覆盖对应题目并合并完整成绩单和累计用时；直接重做结果隐藏重做，正常重进才开放。"
+        },
+        {
+          "before": "学生端保留整套重做、历史记录及多次标签。",
+          "after": "删除整套重做和作答记录，展示最新整数正答率；全部成绩单增加最左侧休息一下。"
+        },
+        {
+          "before": "任务和书籍数据缺少明确隔离及同步。",
+          "after": "首次机会分开；作业正式数据单向同步书籍并删除书籍存稿，书籍不回写作业；任务正答率按已提交套题平均。"
+        },
+        {
+          "before": "任务四分类、案例存在旧状态，书籍缺少有效期与最近作答。",
+          "after": "任务三分类带数量、开始时间倒序、原印章保留；14任务组28套、书籍各2本，卡片按钮保留并增加有效期/最近作答/状态。"
+        },
+        {
+          "before": "我的、首页与解析保留本轮取消项。",
+          "after": "删除空设置、总学习时长、AI自习室、生词本/错题集/我的学情；保留班级/反馈；限免和左侧话题标签。"
+        }
+      ],
+      "verification": {
+        "status": "52项真实模块规则/最小DOM集成及19项静态HTTP检查通过，原生页面与音频待实测",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v27-261203-1415",
+      "version": "V27",
+      "name": "评审批注修复与全层数据联动版",
+      "generatedAt": "2026-12-03T14:26:03+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V26",
+      "updates": [
+        {
+          "before": "书籍状态标签独占一行，版本说明和进度定位造成重叠。",
+          "after": "删除版本说明；书名和状态同行，长名省略，进度与最近作答正常布局，原按钮保留。"
+        },
+        {
+          "before": "我的班级入口没有列表页面。",
+          "after": "新增14人模拟姓名学号列表、姓名或学号搜索、空结果和返回。"
+        },
+        {
+          "before": "历史练习入口的hidden被原CSS覆盖。",
+          "after": "从源HTML删除入口，移除旧页面挂载，旧入口转全部任务。"
+        },
+        {
+          "before": "休息一下为普通浅色且无指定图标。",
+          "after": "使用原重新作答柔紫渐变；休息一下和错题重做交换指定图标。"
+        },
+        {
+          "before": "数据刷新分散，部分本地写入跳过订阅刷新。",
+          "after": "统一刷新任务套题、任务汇总、分类数量、印章、书籍套题、单元、整书、最近作答及当前成绩单。"
+        },
+        {
+          "before": "初始任务与书籍存在独立样例分数。",
+          "after": "初始正式结果通过相同单向同步规则生成；第二本有效书籍初始最近作答为--，提交后联动更新。"
+        }
+      ],
+      "verification": {
+        "status": "65项规则与受控DOM集成、19项静态HTTP检查通过；原生页面待验收",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v28-261203-1452",
+      "version": "V28",
+      "name": "详细状态案例与答题卡提交修复版",
+      "generatedAt": "2026-12-03T15:03:05+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V27",
+      "updates": [
+        {
+          "before": "书籍卡片被增加到172px，进度与原按钮锚点不一致。",
+          "after": "按最初源ZIP恢复126px卡片、16px内边距、9px信息间距和原按钮位置/大小，保留新增元数据。"
+        },
+        {
+          "before": "答题卡提交成功后结果已保存，但抽屉仍覆盖成绩单。",
+          "after": "离开作答统一关闭抽屉，无会话提交禁用；普通、书籍、错题重做、同类题和补交路径增加回归。"
+        },
+        {
+          "before": "话题标签在题目考点旁。",
+          "after": "移到录音稿左下角，与录音稿AI翻译同排。"
+        },
+        {
+          "before": "限免标记尺寸偏大且全部位于按钮外。",
+          "after": "宽高缩为一半，以按钮上边缘为中心一半重叠，按钮点击区域不变。"
+        },
+        {
+          "before": "任务和套题使用简略名称，URL可残留旧书籍参数。",
+          "after": "恢复动态详细状态名称和悬浮全名；提交、存稿、解锁、截止补交与到期状态同步标注，清除任务路由旧书籍参数。"
+        }
+      ],
+      "verification": {
+        "status": "77项规则与受控DOM集成、19项静态HTTP检查通过；真实页面待验收",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v29-261203-1514",
+      "version": "V29",
+      "name": "书籍内外样式统一与首页数量提示联动版",
+      "generatedAt": "2026-12-03T15:18:49+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V28",
+      "updates": [
+        {
+          "before": "书籍卡片显示最近作答。",
+          "after": "删除我的书籍和历史书籍卡片的最近作答整行；作答日期时间继续保存。"
+        },
+        {
+          "before": "书籍内页采用独立旧模板，仍显示版本且没有状态与有效期。",
+          "after": "内外共用卡片模板与126px尺寸、封面、书名同排标签、有效期和进度位置；内页额外显示正答率，移除版本行。"
+        },
+        {
+          "before": "我的班级使用额外学生列表标题、人数和带边框的容器。",
+          "after": "导航下直接显示搜索框与姓名学号列表；复用套题列表行高、内边距和分隔线，无额外围框。"
+        },
+        {
+          "before": "待完成数量已联动，但提示固定不随零数量变化。",
+          "after": "大于0显示今天的练习还没有完成哦，为0显示今天没有待完成的练习。"
+        },
+        {
+          "before": "待补交数量已联动，但提示固定为没有作业逾期未交。",
+          "after": "大于0显示逾期未交的作业还没完成哦，为0显示今天没有逾期未交的作业；两处提示与数量同源刷新。"
+        }
+      ],
+      "verification": {
+        "status": "86项规则与受控DOM集成、19项静态HTTP检查通过；真实页面待验收",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
+      }
+    },
+    {
+      "id": "student-app-v30-261203-1520",
+      "version": "V30",
+      "name": "放弃作答取消二次确认版",
+      "generatedAt": "2026-12-03T15:22:28+08:00",
+      "ready": true,
+      "category": "main",
+      "categoryLabel": "主线功能版",
+      "previousVersionLabel": "V29",
+      "updates": [
+        {
+          "before": "V26把旧考试P03确认弹窗嵌入暂存弹窗的放弃按钮，V28和V29继承；选择放弃后还要确认放弃。",
+          "after": "返回仍显示放弃本次作答/确认暂存；点击放弃立即清除本次存稿并回来源套题列表，不再二次确认；移除废弃P03定义。"
+        }
+      ],
+      "online": {
+        "url": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v30_261203_1520/index.html",
+        "workbenchUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v30_261203_1520/workbench_261203_1520.html",
+        "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
+        "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
+        "branch": "main",
+        "status": "V30发布准备完成，Pages部署待完成"
+      },
+      "verification": {
+        "status": "92项规则与受控DOM集成、19项静态与HTTP检查通过；实际浏览器未实测",
+        "userAcceptance": "待用户本地确认",
+        "browserVerified": false,
+        "audioVerified": false,
+        "deployed": false
       }
     }
   ]
