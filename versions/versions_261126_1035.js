@@ -20,7 +20,7 @@ window.STUDENT_APP_VERSIONS = {
         "browserVerified": true,
         "nativeLayoutVerified": true,
         "startupVerified": true,
-        "deployed": false,
+        "deployed": true,
         "userAcceptance": "待用户验收",
         "passed": [
           "T01：同一页两种锁胶囊前后实测，单锁50→24px，文字锁71px不变，均高22px，min-width由50px改为0px。",
@@ -53,23 +53,33 @@ window.STUDENT_APP_VERSIONS = {
       "category": "main",
       "categoryLabel": "主线功能版",
       "conversationIds": [
-        "student-app-v53-change-request"
+        "student-app-v53-change-request",
+        "student-app-v61-github-update"
       ],
       "caseCount": 15,
       "paperCaseCount": 30,
       "bookCount": 4,
-      "remarks": "V61发布准备中；原固定入口将由V38切换至V61。用户验收与部署分别记录。",
+      "remarks": "V61已部署到原固定网址（线上V38→V61）；194文件哈希一致、20项核心规则回归通过。V61相对V60的单锁胶囊改动保留；发布不等于用户验收。",
       "online": {
         "url": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v61_261204_1915/index.html",
+        "fixedUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/",
         "workbenchUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/v61_261204_1915/workbench_261204_1915.html",
         "versionCenterUrl": "https://bulingbulinggogogo.github.io/victor-student-app-v3-261126/versions/",
         "repositoryUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126",
         "branch": "main",
-        "status": "V61发布文件已准备，GitHub Pages部署待完成",
+        "commit": "771cd67002bd950ed693708efaaa1abf89bbd6ad",
+        "runUrl": "https://github.com/bulingbulinggogogo/victor-student-app-v3-261126/actions/runs/47325137308",
+        "deployedAt": "2026-12-04T11:27:12Z",
+        "checkedAt": "2026-12-04T20:56:57+08:00",
+        "status": "GitHub Pages发布成功；194文件线上HTTP哈希一致；原生浏览器交互、声音和真机待验收",
+        "repositoryVerified": true,
+        "httpVerified": true,
         "browserVerified": false,
-        "audioVerified": false
+        "audioVerified": false,
+        "previousOnlineVersion": "V38",
+        "previousOnlineCommit": "7a1c6d0ad4258572b5f24a222ef15ad7f1d56116"
       },
-      "deployed": false,
+      "deployed": true,
       "artifacts": [
         {
           "id": "v61-cases",
@@ -86,6 +96,16 @@ window.STUDENT_APP_VERSIONS = {
           "openable": false,
           "ownerConversationId": "student-app-v53-change-request",
           "displayName": "本地交付说明_261204_1915.md"
+        },
+        {
+          "id": "student-app-v61-github-deployed-261204_1919",
+          "label": "V61 GitHub发布副本及核验记录",
+          "kind": "release-copy",
+          "openable": false,
+          "ownerConversationId": "student-app-v61-github-update",
+          "status": "Pages发布成功；原生浏览器交互与声音待验收",
+          "note": "关联产品V61，不另造产品版本；线上基线为V38，本地产物基线为V60。",
+          "displayName": "GitHub_V61发布_261204_1919"
         }
       ],
       "localFolderName": "学生端APP_v61_261204_1915",
@@ -7807,7 +7827,7 @@ window.STUDENT_APP_VERSIONS = {
   ],
   "catalogMode": "public",
   "catalogScope": "学生端APP 新demo制作项目：跨对话统一收录已核实产品版本及其发布副本",
-  "updatedAt": "2026-12-04T19:17:35+08:00",
+  "updatedAt": "2026-12-04T20:56:57+08:00",
   "conversations": [
     {
       "id": "student-app-v53-change-request",
@@ -7823,6 +7843,11 @@ window.STUDENT_APP_VERSIONS = {
       "id": "demo-deploy-github",
       "name": "demo部署github",
       "evidence": "用户明确说明该对话已部署；线上发布V3交接资料及既有87文件核对记录。"
+    },
+    {
+      "id": "student-app-v61-github-update",
+      "name": "学生端APP V61原GitHub Pages网址更新",
+      "evidence": "本次用户明确要求发布最新学生端APP至原网址；这是来源标签，不是聊天ID。"
     }
   ],
   "localOpenInstruction": "本地版本请双击项目中的启动学生端APP版本中心_261126_1035.command。仅本地版本没有线上作答入口。"
